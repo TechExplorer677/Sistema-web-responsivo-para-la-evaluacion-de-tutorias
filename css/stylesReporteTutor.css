@@ -1,0 +1,415 @@
+    .custom-header th {
+            background-color: #4c71f2 !important; /* Azul*/
+            color: white !important; /* Texto blanco */
+            text-align: center; /* Centrar texto */
+            padding: 10px; /* Espaciado */
+        }
+        /* Estilos para la hoja membretada */
+        .hoja-membretada {
+            width: 21cm;
+            min-height: 29.7cm;
+            margin: 0 auto;
+            padding: 2cm;
+            position: relative;
+            background: white;
+            box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+            font-family: Arial, sans-serif;
+            line-height: 1.5;
+        }
+        
+        .encabezado {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #000;
+            padding-bottom: 10px;
+        }
+        
+        .numero-oficio {
+            text-align: right;
+            margin-bottom: 20px;
+        }
+        
+        .titulo-reporte {
+            text-align: center;
+            font-weight: bold;
+            font-size: 18px;
+            margin: 20px 0;
+        }
+        
+        .seccion {
+            margin-bottom: 20px;
+        }
+        
+        .seccion-titulo {
+            font-weight: bold;
+            font-size: 16px;
+            margin-bottom: 10px;
+            border-bottom: 1px solid #ddd;
+            padding-bottom: 5px;
+        }
+        
+        .tabla-evaluacion {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 15px;
+        }
+        
+        .tabla-evaluacion th, .tabla-evaluacion td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+        
+        .tabla-evaluacion th {
+            background-color: #f2f2f2;
+        }
+        
+        .comentarios {
+            margin-top: 30px;
+        }
+        
+        .comentario-item {
+            margin-bottom: 10px;
+            padding-bottom: 10px;
+            border-bottom: 1px dashed #eee;
+        }
+        
+        .firma {
+            margin-top: 50px;
+            text-align: right;
+        }
+        
+        /* Estilos para gráficos en el PDF */
+        .grafico-pdf {
+            width: 100%;
+            height: 250px;
+            margin: 15px 0;
+            border: 1px solid #ddd;
+            padding: 10px;
+            background-color: #f9f9f9;
+        }
+        
+        /* Ocultar elementos no necesarios en el PDF */
+        @media print {
+            .no-imprimir {
+                display: none !important;
+            }
+        }
+                .container-logos {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #000;
+        }
+
+        .logo {
+            flex: 1;
+            text-align: center;
+            padding: 0 10px;
+        }
+
+        .logo.izquierda {
+            text-align: left;
+        }
+
+        .logo.centro {
+            text-align: center;
+        }
+
+        .logo.derecha {
+            text-align: right;
+        }
+
+        .img-logo {
+            max-height: 80px;
+            max-width: 100%;
+            height: auto;
+            object-fit: contain;
+        }
+
+        .fecha-reporte {
+            text-align: right;
+            margin-top: 10px;
+        }
+        .badge {
+    font-size: 0.9rem;
+    padding: 0.5em 0.75em;
+    border-radius: 0.25rem;
+    font-weight: 600;
+    }
+
+    .bg-primary {
+        background-color: #4e73df !important;
+    }
+
+    .bg-success {
+        background-color: #1cc88a !important;
+    }
+
+    .ml-2 {
+        margin-left: 0.5rem !important;
+    }
+
+    /* Estilos para el botón de generar reporte */
+    .generar-reporte {
+        background-color: #4e73df; /* Color azul principal */
+        color: white; /* Texto en blanco */
+        border: none; /* Sin bordes */
+        padding: 5px 10px; /* Espaciado interno */
+        border-radius: 4px; /* Esquinas redondeadas */
+        cursor: pointer; /* Cursor tipo pointer al pasar */
+        transition: background-color 0.3s; /* Transición suave para hover */
+    }
+
+    /* Efecto hover para el botón */
+    .generar-reporte:hover {
+        background-color: #2e59d9; /* Color azul más oscuro al pasar */
+    }
+
+    /* Estilos base para las tarjetas */
+    .card {
+        border: none; /* Sin bordes */
+        border-radius: 0.35rem; /* Radio de esquinas */
+    }
+
+    /* Estilo para el encabezado de las tarjetas */
+    .card-header {
+        border-bottom: 1px solid #e3e6f0; /* Borde inferior sutil */
+    }
+
+    /* Contenedor de comentarios */
+    .comentarios-container {
+        background-color: #f8f9fa; /* Fondo gris claro */
+        border-radius: 5px; /* Esquinas redondeadas */
+        padding: 15px; /* Espaciado interno */
+    }
+
+    /* Estilos para párrafos dentro del contenedor */
+    .comentarios-container p {
+        margin-bottom: 0.5rem; /* Margen inferior reducido */
+    }
+
+    /* Elimina borde inferior del último comentario */
+    .comentarios-container div:last-child {
+        border-bottom: none !important; /* Elimina borde del último elemento */
+    }
+    .card-body {
+    padding-top: 0px; /* o 0 si quieres pegado */
+    }
+
+    .report-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+    .report-title {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .report-subtitle {
+        font-weight: 400;
+        font-size: 0.95rem;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .report-actions {
+        padding: 20px;
+        background: #f9fafc;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 15px;
+    }
+
+    .report-header {
+        background: linear-gradient(135deg, #4a6cf7 0%, #2541b2 100%);
+        color: white;
+        padding: 20px 25px;
+        position: relative;
+    }
+    
+    .report-header::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .report-header::after {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    :root {
+        --primary-color: #4e73df;
+        --secondary-color: #1cc88a;
+        --danger-color: #e74a3b;
+        --warning-color: #f6c23e;
+        --info-color: #36b9cc;
+        --light-color: #f8f9fc;
+        --dark-color: #5a5c69;
+    }
+    .sidebar {
+        background: linear-gradient(180deg, var(--primary-color) 0%, #224abe 100%);
+    }
+    
+    .sidebar-brand {
+        height: 4.375rem;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar-brand-text {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+    .report-header {
+        background: linear-gradient(135deg, #4a6cf7 0%, #2541b2 100%);
+        color: white;
+        padding: 20px 25px;
+        position: relative;
+        background-color: #ffffff;
+        border-radius: 12px 12px 0 0; /* Redondeo solo en esquinas superiores */
+        border: 1px solid #e0e0e0;
+        border-bottom: 2px solid #dee2e6; /* Borde inferior más grueso */
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    
+    .report-header::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .report-header::after {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    .report-title {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 2;
+    }
+    /* Estilos para el select de tutor */
+    #select-tutor {
+    padding: 8px 18px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1.05rem;
+    width: auto;
+    min-width: 300px;
+    max-width: 100%;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: inline-block;
+    height: auto;
+    line-height: normal;
+    }
+
+    #select-tutor:focus {
+        border-color: #4a6cf7;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
+    }
+    /* Área de botones */
+    .reporte-actions {
+        padding: 20px;
+        background: #f9fafc;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 15px;
+    }
+
+    /* Estilos para los botones */
+    .reporte-btn {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        cursor: pointer;
+    }
+
+    .reporte-btn i {
+        margin-right: 8px;
+        font-size: 1rem;
+    }
+
+    /* Botón Generar Reporte */
+    .btn-generate {
+        background: #4a6cf7;
+        color: white;
+    }
+
+    .btn-generate:hover {
+        background: #3a5bd9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+    }
+
+    /* Botón Generar PDF */
+    .btn-pdf {
+        background: #ffffff;
+        color: #e74c3c;
+        border: 1px solid #e74c3c;
+    }
+
+    .btn-pdf:hover {
+        background: #e74c3c;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+    }
+
+    /* Efecto de onda al hacer clic */
+    @keyframes wave {
+        0% {
+            box-shadow: 0 0 0 0 rgba(74, 108, 247, 0.4);
+        }
+        100% {
+            box-shadow: 0 0 0 10px rgba(74, 108, 247, 0);
+        }
+    }
+
+    .reporte-btn:active {
+        animation: wave 0.5s ease-out;
+    }

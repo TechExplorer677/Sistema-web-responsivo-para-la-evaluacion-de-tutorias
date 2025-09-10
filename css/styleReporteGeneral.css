@@ -1,0 +1,306 @@
+:root {
+        --primary-color: #4e73df;
+        --secondary-color: #1cc88a;
+        --danger-color: #e74a3b;
+        --warning-color: #f6c23e;
+        --info-color: #36b9cc;
+        --light-color: #f8f9fc;
+        --dark-color: #5a5c69;
+    }
+    .sidebar {
+        background: linear-gradient(180deg, var(--primary-color) 0%, #224abe 100%);
+    }
+    
+    .sidebar-brand {
+        height: 4.375rem;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    
+    .sidebar-brand-text {
+        font-size: 1.1rem;
+        font-weight: 800;
+    }
+    .report-card {
+        background: white;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+        border: none;
+        overflow: hidden;
+        margin-bottom: 25px;
+    }
+    
+    .report-header {
+        background: linear-gradient(135deg, #4a6cf7 0%, #2541b2 100%);
+        color: white;
+        padding: 20px 25px;
+        position: relative;
+    }
+    
+    .report-header::before {
+        content: "";
+        position: absolute;
+        top: -50px;
+        right: -50px;
+        width: 150px;
+        height: 150px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.1);
+    }
+    
+    .report-header::after {
+        content: "";
+        position: absolute;
+        bottom: -30px;
+        right: -30px;
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.05);
+    }
+    
+    .report-title {
+        font-weight: 700;
+        font-size: 1.8rem;
+        margin-bottom: 5px;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .report-subtitle {
+        font-weight: 400;
+        font-size: 0.95rem;
+        opacity: 0.9;
+        position: relative;
+        z-index: 2;
+    }
+    
+    .report-actions {
+        padding: 20px;
+        background: #f9fafc;
+        border-top: 1px solid rgba(0, 0, 0, 0.05);
+        display: flex;
+        gap: 15px;
+    }
+    
+    .report-btn {
+        border: none;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+    
+    .report-btn i {
+        margin-right: 8px;
+        font-size: 1rem;
+    }
+    
+    .btn-generate {
+        background: #4a6cf7;
+        color: white;
+    }
+    
+    .btn-generate:hover {
+        background: #3a5bd9;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+    }
+    
+    .btn-pdf {
+        background: #ffffff;
+        color: #e74c3c;
+        border: 1px solid #e74c3c;
+    }
+    
+    .btn-pdf:hover {
+        background: #e74c3c;
+        color: white;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+    }
+    
+    /* Efecto de onda al hacer clic */
+    @keyframes wave {
+        0% {
+            box-shadow: 0 0 0 0 rgba(74, 108, 247, 0.4);
+        }
+        100% {
+            box-shadow: 0 0 0 10px rgba(74, 108, 247, 0);
+        }
+    }
+    
+    .btn-generate:active {
+        animation: wave 0.5s ease-out;
+    }
+ /* Estilos para la hoja membretada */
+    .hoja-membretada {
+        width: 21cm;
+        min-height: 29.7cm;
+        margin: 0 auto;
+        padding: 2cm;
+        position: relative;
+        background: white;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.1);
+        font-family: Arial, sans-serif;
+        line-height: 1.5;
+    }
+    
+    .encabezado {
+        text-align: center;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #000;
+        padding-bottom: 10px;
+    }
+    
+    .numero-oficio {
+        text-align: right;
+        margin-bottom: 20px;
+    }
+    
+    .titulo-reporte {
+        text-align: center;
+        font-weight: bold;
+        font-size: 18px;
+        margin: 20px 0;
+    }
+    
+    .seccion {
+        margin-bottom: 20px;
+    }
+    
+    .seccion-titulo {
+        font-weight: bold;
+        font-size: 16px;
+        margin-bottom: 10px;
+        border-bottom: 1px solid #ddd;
+        padding-bottom: 5px;
+    }
+    
+    .tabla-evaluacion {
+        width: 100%;
+        border-collapse: collapse;
+        margin-bottom: 15px;
+    }
+    
+    .tabla-evaluacion th, .tabla-evaluacion td {
+        border: 1px solid #ddd;
+        padding: 8px;
+        text-align: left;
+    }
+    
+    .tabla-evaluacion th {
+        background-color: #f2f2f2;
+    }
+    
+    .comentarios {
+        margin-top: 30px;
+    }
+    
+    .comentario-item {
+        margin-bottom: 10px;
+        padding-bottom: 10px;
+        border-bottom: 1px dashed #eee;
+    }
+    
+    .firma {
+        margin-top: 50px;
+        text-align: right;
+    }
+    
+    /* Estilos para gráficos en el PDF */
+    .grafico-pdf {
+        width: 100%;
+        height: 250px;
+        margin: 15px 0;
+        border: 1px solid #ddd;
+        padding: 10px;
+        background-color: #f9f9f9;
+    }
+    
+    /* Ocultar elementos no necesarios en el PDF */
+    @media print {
+        .no-imprimir {
+            display: none !important;
+        }
+    }
+    
+    /* Estilos para estadísticas */
+    .card-estadistica {
+        transition: all 0.3s ease;
+    }
+    
+    .card-estadistica:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    /* Estilos para el encabezado con logos */
+    .container-logos {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+        padding-bottom: 10px;
+        border-bottom: 1px solid #000;
+    }
+
+    .logo {
+        flex: 1;
+        text-align: center;
+        padding: 0 10px;
+    }
+
+    .logo.izquierda {
+        text-align: left;
+    }
+
+    .logo.centro {
+        text-align: center;
+    }
+
+    .logo.derecha {
+        text-align: right;
+    }
+
+    .img-logo {
+        max-height: 80px;
+        max-width: 100%;
+        height: auto;
+        object-fit: contain;
+    }
+
+    .fecha-reporte {
+        text-align: right;
+        margin-top: 10px;
+    }    
+    /* Asegura que el título tenga prioridad de espacio */
+    .navbar-brand-container {
+        flex-grow: 1;
+        min-width: 0; /* Permite que text-truncate funcione */
+    }
+
+    /* Ajustes específicos para el título */
+    .navbar h3 {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        margin-bottom: 0;
+    }
+
+    /* Pantallas pequeñas */
+    @media (max-width: 991px) {
+        .navbar h3 {
+            max-width: 180px; /* Ajusta según necesidad */
+        }
+    }
+
+    /* Pantallas muy pequeñas */
+    @media (max-width: 576px) {
+        .navbar h3 {
+            max-width: 150px;
+        }
+    }

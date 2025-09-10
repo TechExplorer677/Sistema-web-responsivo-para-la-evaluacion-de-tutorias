@@ -1,0 +1,153 @@
+ :root {
+            --primary-color: #4e73df;
+            --secondary-color: #1cc88a;
+            --danger-color: #e74a3b;
+            --warning-color: #f6c23e;
+            --info-color: #36b9cc;
+            --light-color: #f8f9fc;
+            --dark-color: #5a5c69;
+        }
+        
+        body {
+            background-color: #f5f7fb;
+        }
+        
+        .card {
+            border: none;
+            border-radius: 0.5rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.2);
+        }
+        
+        .card-header {
+            background-color: var(--primary-color);
+            color: white;
+            border-radius: 0.5rem 0.5rem 0 0 !important;
+            padding: 1rem 1.5rem;
+        }
+        
+        .custom-header th {
+            background-color: var(--primary-color) !important;
+            color: white !important;
+            text-align: center;
+            padding: 12px 10px;
+            font-weight: 600;
+        }
+        
+        .table-responsive {
+            border-radius: 0.5rem;
+            overflow: hidden;
+        }
+        
+        .table thead th {
+            border-bottom: none;
+        }
+        
+        .table td, .table th {
+            vertical-align: middle;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary-color);
+            border-color: var(--primary-color);
+        }
+        
+        .btn-success {
+            background-color: var(--secondary-color);
+            border-color: var(--secondary-color);
+        }
+        
+        .btn-danger {
+            background-color: var(--danger-color);
+            border-color: var(--danger-color);
+        }
+        
+        .btn-warning {
+            background-color: var(--warning-color);
+            border-color: var(--warning-color);
+        }
+        
+        .badge {
+            font-weight: 500;
+            padding: 0.5em 0.75em;
+        }
+        
+        .sidebar {
+            background: linear-gradient(180deg, var(--primary-color) 0%, #224abe 100%);
+        }
+        
+        .sidebar-brand {
+            height: 4.375rem;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .sidebar-brand-text {
+            font-size: 1.1rem;
+            font-weight: 800;
+        }
+        
+        .nav-item .nav-link {
+            position: relative;
+            margin-bottom: 0.25rem;
+        }
+        
+        .nav-item .nav-link:hover {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+        
+        .nav-item.active .nav-link {
+            font-weight: 700;
+        }
+        
+        .topbar {
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.1);
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.2);
+        }
+        
+        /* Estilos para las filas según evaluación */
+        .evaluado {
+            background-color: rgba(28, 200, 138, 0.1);
+        }
+        
+        .no-evaluado {
+            background-color: rgba(231, 74, 59, 0.1);
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .table-responsive {
+                border: 1px solid #e3e6f0;
+            }
+            
+            .dataTables_wrapper .dataTables_info, 
+            .dataTables_wrapper .dataTables_filter {
+                text-align: center;
+            }
+            
+            .btn-group {
+                width: 100%;
+                margin-bottom: 15px;
+            }
+            
+            .btn-group .btn {
+                width: 100%;
+            }
+        }
+        
+        /* Animaciones */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .animate-fade {
+            animation: fadeIn 0.5s ease-out;
+        }

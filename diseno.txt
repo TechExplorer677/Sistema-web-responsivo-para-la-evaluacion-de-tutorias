@@ -1,0 +1,239 @@
+<div class="container">
+    <div class="card shadow-sm border-0 rounded" style="max-width: 800px; margin: 0 auto;">
+        <div class="card-body p-4">
+            <h2 class="h4 mb-4 text-center">Asignar tutor</h2>
+            
+            <!-- Mensajes de alerta -->
+            <?php if (isset($_SESSION['msj'])): ?>
+                <?php $respuesta = $_SESSION['msj']; unset($_SESSION['msj']); ?>
+                <script>
+                    Swal.fire({
+                        position: "center",
+                        icon: "success",
+                        title: "<?php echo $respuesta; ?>",
+                        showConfirmButton: false,
+                        timer: 2500
+                    });
+                </script>
+            <?php endif; ?>
+            
+            <?php if (isset($_SESSION['msj1'])): ?>
+                <?php $respuesta1 = $_SESSION['msj1']; unset($_SESSION['msj1']); ?>
+                <script>
+                    Swal.fire({
+                        icon: "error",
+                        title: "Error",
+                        text: "<?php echo $respuesta1; ?>",
+                        showConfirmButton: false,
+                        timer: 2500
+                    });
+                </script>
+            <?php endif; ?>
+            
+            <form action="InsertaAsignar.php" method="POST" class="compact-form">
+                <input type="hidden" id="id" name="id">
+                
+                <!-- Fila 1: Tutor y Materia -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="tutor" class="form-label small"><strong>TUTOR</strong></label>
+                            <select class="form-select form-select-sm" id="tutor" name="tutor" required>
+                                <option value="">Seleccione un tutor</option>
+                                <?php
+                                    include("conexion.php");
+                                    $con = conectar();
+                                    $sql = $con->query("SELECT * FROM tutor");
+                                    while ($resultado = $sql->fetch_assoc()) {
+                                        echo "<option value='" . $resultado['ID_Tutor'] . "'>" . $resultado['Nombre'] . "</option>";
+                                    }
+                                ?>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="materia" class="form-label small"><strong>MATERIA</strong></label>
+                            <select class="form-select form-select-sm" id="materia" name="materia" required>
+                                <option value="">Seleccione una materia</option>
+                                <option value="Tutorias 1">Tutorias 1</option>
+                                <option value="Tutorias 2">Tutorias 2</option>
+                                <!-- Resto de opciones -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Fila 2: Carrera y Semestre/Grupo -->
+                <div class="row g-2 mb-3">
+                    <div class="col-md-6">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="carrera" class="form-label small"><strong>CARRERA</strong></label>
+                            <input type="text" class="form-control form-control-sm" id="carrera" name="carrera" readonly>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="semestre" class="form-label small"><strong>SEMESTRE</strong></label>
+                            <select class="form-select form-select-sm" name="semestre" id="semestre">
+                                <option value="" selected disabled>-- Seleccione --</option>
+                                <option value="1ero">1ero</option>
+                                <option value="2do">2do</option>
+                                <!-- Resto de opciones -->
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-3">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="grupo" class="form-label small"><strong>GRUPO</strong></label>
+                            <select class="form-select form-select-sm" name="grupo" id="grupo" required>
+                                <option value="" selected disabled>-- Seleccione --</option>
+                                <option value="A">A</option>
+                                <option value="B">B</option>
+                                <!-- Resto de opciones -->
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Botón -->
+                <div class="text-center mt-3">
+                    <button type="submit" class="btn btn-sm btn-primary px-4" name="asignar" id="btnAsignar">Asignar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    .compact-form {
+        font-size: 0.9rem;
+    }
+    
+    .form-section {
+        background-color: #f8f9fa;
+    }
+    
+    .border {
+        border: 1px solid #dee2e6 !important;
+    }
+    
+    .form-label.small {
+        font-size: 0.8rem;
+        color: #6c757d;
+        margin-bottom: 0.3rem;
+    }
+    
+    .form-select-sm, .form-control-sm {
+        padding: 0.25rem 0.5rem;
+        font-size: 0.875rem;
+        height: calc(1.5em + 0.5rem + 2px);
+    }
+    
+    .card {
+        border: none;
+    }
+    
+    .h4 {
+        font-size: 1.2rem;
+    }
+    
+    .row.g-2 > [class^="col-"] {
+        padding-left: 0.5rem;
+        padding-right: 0.5rem;
+    }
+</style>
+<div class="container-fluid">
+    <div class="card shadow-sm border-0 rounded" style="max-width: 1000px; margin: 0 auto;">
+        <div class="card-body p-4">
+            <!-- ... (mantén el título y las alertas igual) ... -->
+            
+            <form action="REAlumno.php" method="POST" id="formularioAlumno" class="compact-form">
+                <input type="hidden" id="id" name="id">
+                
+                <!-- Fila 1: No. Control y Correo (igual que antes) -->
+                
+                <!-- Fila 2: Nombre, Apellidos y Contraseña (dinámica) -->
+                <div class="row g-2 mb-3">
+                    <!-- Nombre - cambiará de ancho según si hay contraseña -->
+                    <div class="col-md-4 col-password" id="nombreCol">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="nombre" class="form-label small"><strong>NOMBRE</strong></label>
+                            <input type="text" id="nombre" class="form-control form-control-sm" name="nombre" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Apellidos - cambiará de ancho según si hay contraseña -->
+                    <div class="col-md-4 col-password" id="apellidoCol">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="apellido" class="form-label small"><strong>APELLIDOS</strong></label>
+                            <input type="text" name="apellido" id="apellido" class="form-control form-control-sm" required>
+                        </div>
+                    </div>
+                    
+                    <!-- Contraseña (oculta inicialmente) -->
+                    <div class="col-md-4" id="passwordCol" style="display: none;">
+                        <div class="form-section p-3 border rounded h-100">
+                            <label for="password" class="form-label small"><strong>CONTRASEÑA</strong></label>
+                            <div class="input-group input-group-sm">
+                                <input type="text" id="password" name="password" class="form-control form-control-sm">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- ... (resto del formulario igual) ... -->
+                
+                <div class="text-center mt-3">
+                    <button type="button" class="btn btn-sm btn-primary px-4" name="registro" onclick="togglePassword()" id="btnRegistrar">Registrar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Tus estilos anteriores se mantienen */
+    .col-password {
+        transition: all 0.3s ease;
+    }
+</style>
+
+<script>
+function togglePassword() {
+    // Primero generamos la contraseña (tu lógica actual)
+    generarContrasena();
+    
+    // Luego manejamos la visibilidad y el layout
+    const passwordCol = document.getElementById('passwordCol');
+    const nombreCol = document.getElementById('nombreCol');
+    const apellidoCol = document.getElementById('apellidoCol');
+    
+    if (passwordCol.style.display === 'none') {
+        // Mostrar contraseña y ajustar columnas
+        passwordCol.style.display = 'block';
+        nombreCol.classList.remove('col-md-4');
+        nombreCol.classList.add('col-md-3');
+        apellidoCol.classList.remove('col-md-4');
+        apellidoCol.classList.add('col-md-3');
+        passwordCol.classList.remove('col-md-4');
+        passwordCol.classList.add('col-md-6'); // Puedes ajustar este valor
+    } else {
+        // Ocultar contraseña y restaurar columnas
+        passwordCol.style.display = 'none';
+        nombreCol.classList.remove('col-md-3');
+        nombreCol.classList.add('col-md-4');
+        apellidoCol.classList.remove('col-md-3');
+        apellidoCol.classList.add('col-md-4');
+    }
+}
+
+// Tu función existente (ejemplo)
+function generarContrasena() {
+    // ... tu lógica actual para generar la contraseña ...
+    document.getElementById('passwordContainer').style.display = 'block';
+}
+</script>

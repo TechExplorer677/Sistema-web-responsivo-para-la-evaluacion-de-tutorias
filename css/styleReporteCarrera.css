@@ -1,0 +1,163 @@
+/* Estilos para el contenedor principal del reporte */
+.reporte-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+
+/* Encabezado del reporte */
+.reporte-header {
+    background: linear-gradient(135deg, #4a6cf7 0%, #2541b2 100%);
+    color: white;
+    padding: 20px 25px;
+    position: relative;
+    overflow: hidden;
+}
+
+.reporte-header::before {
+    content: "";
+    position: absolute;
+    top: -50px;
+    right: -50px;
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.reporte-header::after {
+    content: "";
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.reporte-title {
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 5px;
+    position: relative;
+    z-index: 2;
+}
+
+.reporte-subtitle {
+    font-weight: 400;
+    font-size: 0.95rem;
+    opacity: 0.9;
+    position: relative;
+    z-index: 2;
+}
+
+/* Área de botones */
+.reporte-actions {
+    padding: 20px;
+    background: #f9fafc;
+    border-top: 1px solid rgba(0, 0, 0, 0.05);
+    display: flex;
+    gap: 15px;
+}
+
+/* Estilos para los botones */
+.reporte-btn {
+    border: none;
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    cursor: pointer;
+}
+
+.reporte-btn i {
+    margin-right: 8px;
+    font-size: 1rem;
+}
+
+/* Botón Generar Reporte */
+.btn-generate {
+    background: #4a6cf7;
+    color: white;
+}
+
+.btn-generate:hover {
+    background: #3a5bd9;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(74, 108, 247, 0.25);
+}
+
+/* Botón Generar PDF */
+.btn-pdf {
+    background: #ffffff;
+    color: #e74c3c;
+    border: 1px solid #e74c3c;
+}
+
+.btn-pdf:hover {
+    background: #e74c3c;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(231, 76, 60, 0.25);
+}
+
+/* Efecto de onda al hacer clic */
+@keyframes wave {
+    0% {
+        box-shadow: 0 0 0 0 rgba(74, 108, 247, 0.4);
+    }
+    100% {
+        box-shadow: 0 0 0 10px rgba(74, 108, 247, 0);
+    }
+}
+
+.reporte-btn:active {
+    animation: wave 0.5s ease-out;
+}
+
+/* Selector de carrera */
+#select-carrera {
+    padding: 16px 18px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    font-size: 1.05rem;
+    width: auto;
+    min-width: 300px;
+    max-width: 100%;
+    margin-bottom: 20px;
+    transition: all 0.3s ease;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+    display: inline-block;
+    height: auto;
+    line-height: normal;
+}
+
+
+#select-carrera:focus {
+    border-color: #4a6cf7;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(74, 108, 247, 0.2);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .reporte-actions {
+        flex-direction: column;
+    }
+    
+    .reporte-btn {
+        width: 100%;
+    }
+    
+    .reporte-title {
+        font-size: 1.5rem;
+    }
+}
